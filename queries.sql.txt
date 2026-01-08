@@ -1,0 +1,32 @@
+-- Total marks of each student
+SELECT s.name, SUM(m.marks_obtained) AS total_marks
+FROM students s
+JOIN marks m ON s.student_id = m.student_id
+GROUP BY s.name;
+
+-- Average marks of each student
+SELECT s.name, AVG(m.marks_obtained) AS average_marks
+FROM students s
+JOIN marks m ON s.student_id = m.student_id
+GROUP BY s.name;
+
+-- Grade calculation
+SELECT s.name,
+       AVG(m.marks_obtained) AS average_marks,
+       CASE
+           WHEN AVG(m.marks_obtained) >= 90 THEN 'A'
+           WHEN AVG(m.marks_obtained) >= 75 THEN 'B'
+           WHEN AVG(m.marks_obtained) >= 60 THEN 'C'
+           ELSE 'D'
+       END AS grade
+FROM students s
+JOIN marks m ON s.student_id = m.student_id
+GROUP BY s.name;
+
+-- Ranking students by total marks
+SELECT s.name,
+       SUM(m.marks_obtained) AS total_marks,
+       RANK() OVER (ORDER BY SUM(m.marks_obtained) DESC) AS rank
+FROM students s
+JOIN marks m ON s.student_id = m.student_id
+GROUP BY s.name;

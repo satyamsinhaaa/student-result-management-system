@@ -1,0 +1,18 @@
+CREATE TABLE students (
+    student_id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    roll_no INT UNIQUE
+);
+
+CREATE TABLE subjects (
+    subject_id SERIAL PRIMARY KEY,
+    subject_name VARCHAR(100),
+    max_marks INT
+);
+
+CREATE TABLE marks (
+    mark_id SERIAL PRIMARY KEY,
+    student_id INT,
+    subject_id INT,
+    marks_obtained INT
+);
